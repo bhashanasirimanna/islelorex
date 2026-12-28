@@ -1,1 +1,48 @@
-# islelorex
+# Islelore website
+
+Home page for https://islelorex.com in English (`/en`), Italian (`/it`) and Russian (`/ru`).
+Built with Next.js, TypeScript, Tailwind CSS, next-intl, Lenis and Tabler Icons.
+
+## Run it
+
+Needs Node.js 22 (tested on 22.23).
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run lint
+npm run typecheck
+npm run build && npm start
+```
+
+The build downloads the fonts from Google, so it needs internet access.
+
+## Where to change things
+
+| What | Where |
+|---|---|
+| Wording and alt text | `src/messages/en.json`, `it.json`, `ru.json` |
+| Tours, destinations, images, reviews | `src/content/home.ts` |
+| Links (`null` means no page yet) | `src/content/links.ts` |
+| Contact details and social links | `src/content/site.ts` |
+| Colours, fonts and sizes from Figma | `src/app/globals.css` |
+| Map image | `public/images/sri-lanka-map.webp` |
+
+Guest Stories stays hidden on the live site until `reviews` in `src/content/home.ts` has real entries. Until then, `npm run dev` shows cards marked "Sample review" from `src/content/sampleReviews.ts`. With three or more reviews the cards move by themselves; the speed is at the top of `src/lib/autoScroll.ts`.
+
+## Add the hero video
+
+The live site shows the photo until a video is added. Until then, `npm run dev` streams a borrowed YouTube video as a preview (`src/components/sections/HeroVideoPreview.tsx`). Islelore has no licence for it, so it is left out of the live build.
+
+1. Put two H.264 MP4 files in `public/video`, for example `hero.mp4` (1920 × 1080) and `hero-mobile.mp4` (720 px wide, ideally upright). 10 to 20 seconds is enough. Aim for under 8 MB and 3 MB.
+2. In `src/content/home.ts`, set `heroVideo` to `{ desktop: "/video/hero.mp4", mobile: "/video/hero-mobile.mp4", hasSound: true }`. Use `hasSound: false` if the files have no sound; the header button then stays hidden.
+
+Sound starts by itself where the browser allows it, otherwise at the first click, tap or key press. Use only footage and music Islelore owns or has a commercial licence for. Visitors who prefer reduced motion or have data saving on see the photo.
+
+## Heading font
+
+English and Italian headings use Presque Elegante (`src/fonts/PresqueElegante.otf`, loaded in `src/lib/fonts.ts`). The file has no hyphen, apostrophe, accents or Cyrillic, so Forum supplies those characters and all Russian headings. The font for each language is set with `--heading-font` in `src/app/globals.css`.
+
+**The licence inside the font file allows personal use only.** Buy a commercial web licence before launch (hello@typebae.com). To go back to Forum, set `--heading-font: var(--font-forum)` in `:root`.
+
+Before launch, see [docs/UNCONFIRMED.md](docs/UNCONFIRMED.md).

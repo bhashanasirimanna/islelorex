@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+/* Figma tokens. Heading fonts per language are set with --heading-font below. */
+@theme {
+  --breakpoint-desktop: 1440px;
+
+  --color-primary-10: #e1f3f7;
+  --color-primary-20: #c3e7ee;
+  --color-primary-30: #10a0bd;
+  --color-primary-40: #08505e;
+  --color-green-10: #f1ffe6;
+  --color-green-20: #b3c88d;
+  --color-green-30: #68931d;
+  --color-white: #ffffff;
+  --color-surface: #f9f9f9;
+  --color-line: #d5d5d5;
+  --color-body: #575757;
+  --color-ink: #161616;
+  --color-nav: #1d1d1d;
+  --color-nav-cta: #129acb;
+  --color-card-text: #e9f5f9;
+  --color-dialog-heading: #212529;
+  --color-dialog-body: #6a6d70;
+  --color-footer: #011e23;
+  --color-footer-muted: #babbbd;
+  --color-shade: #000000cc;
+
+  --spacing-gutter: var(--gutter);
+  --spacing-section: var(--section);
+
+  --shadow-dropdown:
+    0px 94px 26px #446f7e00, 0px 60px 24px #446f7e03, 0px 34px 20px #446f7e0d,
+    0px 15px 15px #446f7e17, 0px 4px 8px #446f7e1a;
+}
+
+@theme inline {
+  --font-heading: var(--heading-font), Georgia, serif;
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --font-footer: var(--footer-font), Arial, sans-serif;
+}
+
+/* Sizes per screen: 375, 768, 1280, 1440 (Figma) */
+:root {
+  --gutter: 20px;
+  --section: 56px;
+  --h1: 36px;
+  --h1-line: 43.25px;
+  --h56: 36px;
+  --h56-line: 46px;
+  --h48: 32px;
+  --h48-line: 42px;
+  --body-lg: 16px;
+  --body-lg-line: 28px;
+  --heading-font: var(--font-presque), var(--font-forum);
+  --footer-font: var(--font-dm-sans);
+}
+:root:lang(ru) {
+  --heading-font: var(--font-forum);
+  --footer-font: var(--font-inter);
+}
+@media (min-width: 768px) {
+  :root {
+    --gutter: 40px;
+    --section: 64px;
+    --h1: 44px;
+    --h1-line: 52.85px;
+    --h56: 48px;
+    --h56-line: 60px;
+    --h48: 40px;
+    --h48-line: 52px;
+    --body-lg: 18px;
+    --body-lg-line: 32px;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --gutter: 64px;
+    --section: 88px;
+    --h1: 54.1224px;
+    --h1-line: 65px;
+    --h56: 56px;
+    --h56-line: 72px;
+    --h48: 48px;
+    --h48-line: 64px;
+    --body-lg-line: 36px;
+  }
+}
+@media (min-width: 1440px) {
+  :root {
+    --gutter: 88px;
+  }
+}
+
+@utility heading-hero {
+  font-family: var(--font-heading);
+  font-size: var(--h1);
+  line-height: var(--h1-line);
+  letter-spacing: 0.42283px;
+}
+@utility heading-56 {
+  font-family: var(--font-heading);
+  font-size: var(--h56);
+  line-height: var(--h56-line);
+  letter-spacing: 0.76267px;
+}
+@utility heading-48 {
+  font-family: var(--font-heading);
+  font-size: var(--h48);
+  line-height: var(--h48-line);
+  letter-spacing: 0.76267px;
+}
+@utility heading-32 {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  line-height: 48px;
+  letter-spacing: 0.76267px;
+}
+@utility heading-24 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: 0.76267px;
+}
+@utility body-18 {
+  font-size: var(--body-lg);
+  line-height: var(--body-lg-line);
+  letter-spacing: 0.5px;
+}
+@utility body-16 {
+  font-size: 16px;
+  line-height: 32px;
+  letter-spacing: 0.5px;
+}
+@utility label-16 {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+}
+/* Cards grow slightly under a mouse; not on touch screens or with reduced motion. */
+@utility card-hover {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    transition: scale 400ms ease-out;
+    &:hover {
+      scale: 1.03;
+    }
+  }
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 400;
+    overflow-wrap: break-word;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  section[id] {
+    scroll-margin-top: 79px;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  /* White line plus dark ring, visible on every section colour */
+  :focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 0;
+    box-shadow: 0 0 0 4px var(--color-ink);
+  }
+  /* The dialog itself can take focus in some browsers; its buttons keep their ring. */
+  dialog:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}
