@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Container } from "@/components/ui/Container";
 import { Decor } from "@/components/ui/Decor";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { reviews as realReviews } from "@/content/home";
 import type { Locale } from "@/i18n/routing";
@@ -25,7 +26,7 @@ export async function GuestStories() {
       <Container>
         <div className="mx-auto flex max-w-[680px] flex-col gap-[16px] text-center">
           <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
-          <p className="body-16 font-medium text-body">{t("text")}</p>
+          <Reveal as="p" className="body-16 font-medium text-body">{t("text")}</Reveal>
         </div>
       </Container>
       <StoryCarousel

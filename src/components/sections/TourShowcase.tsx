@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { ArrowButtons } from "@/components/ui/ArrowButtons";
 import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
 
 export type TourCard = {
   id: string; title: string; text: string; image: string; alt: string; popular: boolean;
@@ -75,15 +76,15 @@ export function TourShowcase({ theme, intro, tours, labels }: Props) {
       <div className={`flex flex-col gap-[38px] xl:justify-between ${row}`}>
         <div className={`flex w-full max-w-[568px] flex-col justify-between gap-[32px] ${theme === "blue" ? "xl:ml-0" : ""} ${introClass}`}>
           {intro}
-          <ArrowButtons previous={labels.previous} next={labels.next} onPrevious={() => step(-1)} onNext={() => step(1)} color={arrows} />
+          <Reveal><ArrowButtons previous={labels.previous} next={labels.next} onPrevious={() => step(-1)} onNext={() => step(1)} color={arrows} /></Reveal>
         </div>
-        <div aria-live="polite" className="xl:shrink-0">
+        <Reveal aria-live="polite" className="xl:shrink-0" inner="h-full">
           <Card key={featured.id} tour={featured} featured theme={theme} labels={labels} />
-        </div>
+        </Reveal>
       </div>
       <ul className="grid gap-[24px] md:grid-cols-2 xl:grid-cols-3 desktop:w-[1269px] desktop:gap-[27px]">
         {others.map((tour) => (
-          <li key={tour.id} className="min-w-0"><Card tour={tour} theme={theme} labels={labels} /></li>
+          <Reveal as="li" key={tour.id} className="min-w-0" inner="h-full"><Card tour={tour} theme={theme} labels={labels} /></Reveal>
         ))}
       </ul>
     </div>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { roundTours } from "@/content/home";
 import { resolveLink } from "@/lib/links";
@@ -19,9 +20,9 @@ export async function RoundTours() {
             <div className="flex w-full flex-col items-start gap-[32px] xl:items-end xl:gap-[48px] xl:text-right">
               <div className="flex w-full flex-col gap-[16px]">
                 <SectionHeading eyebrow={t("eyebrow")} title={t("title")} size="56" eyebrowClass="text-[16px] text-white" titleClass="text-white" />
-                <p className="body-18 font-medium text-primary-10">{t("text")}</p>
+                <Reveal as="p" className="body-18 font-medium text-primary-10">{t("text")}</Reveal>
               </div>
-              <Button href={resolveLink("allRoundTours", locale)} variant="white" arrow="right">{common("explorePackages")}</Button>
+              <Reveal inner="flex"><Button href={resolveLink("allRoundTours", locale)} variant="white" arrow="right">{common("explorePackages")}</Button></Reveal>
             </div>
           }
           tours={roundTours.map(({ id, image, popular = false, duration }) => {

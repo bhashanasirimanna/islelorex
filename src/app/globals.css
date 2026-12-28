@@ -153,6 +153,38 @@
   }
 }
 
+/* Scroll animations. Values are in src/lib/motion.ts; src/components/ui/Reveal.tsx sets the attributes. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal="wait"],
+  [data-reveal-row="wait"] > * {
+    opacity: 0;
+  }
+  [data-reveal="play"] {
+    animation: reveal var(--reveal-duration) var(--reveal-ease) var(--reveal-delay, 0ms) backwards;
+  }
+  [data-reveal-photo="wait"] {
+    transform: scale(var(--reveal-photo-scale));
+  }
+  [data-reveal-photo="play"] {
+    animation: reveal-photo var(--reveal-photo-duration) var(--reveal-ease) backwards;
+  }
+  /* Moving cards would shift the snap points of their row. */
+  [data-reveal-row] {
+    scroll-snap-type: none;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-from, var(--reveal-rise))) scale(var(--reveal-scale));
+  }
+}
+@keyframes reveal-photo {
+  from {
+    transform: scale(var(--reveal-photo-scale));
+  }
+}
+
 @layer base {
   body {
     background: var(--color-white);

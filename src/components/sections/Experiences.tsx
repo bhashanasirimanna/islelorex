@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Decor } from "@/components/ui/Decor";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { experiences, openExperience } from "@/content/home";
 import { ExperienceCarousel } from "./ExperienceCarousel";
@@ -14,7 +15,7 @@ export async function Experiences() {
         intro={
           <div className="flex max-w-[680px] flex-col gap-[16px]">
             <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
-            <p className="body-16 font-medium text-body">{t("text")}</p>
+            <Reveal as="p" className="body-16 font-medium text-body">{t("text")}</Reveal>
           </div>
         }
         items={experiences.map(({ id, image }) => {

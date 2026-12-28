@@ -26,6 +26,7 @@ The build downloads the fonts from Google, so it needs internet access.
 | Links (`null` means no page yet) | `src/content/links.ts` |
 | Contact details and social links | `src/content/site.ts` |
 | Colours, fonts and sizes from Figma | `src/app/globals.css` |
+| Scroll animations | `src/lib/motion.ts` |
 | Map image | `public/images/sri-lanka-map.webp` |
 
 Guest Stories stays hidden on the live site until `reviews` in `src/content/home.ts` has real entries. Until then, `npm run dev` shows cards marked "Sample review" from `src/content/sampleReviews.ts`. With three or more reviews the cards move by themselves; the speed is at the top of `src/lib/autoScroll.ts`.

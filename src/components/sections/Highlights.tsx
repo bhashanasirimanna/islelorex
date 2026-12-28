@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Decor } from "@/components/ui/Decor";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { highlights } from "@/content/home";
 
@@ -22,14 +23,14 @@ export async function Highlights() {
     <section className="bg-primary-30">
       {highlights.map(({ id, image }) => (
         <article key={id} className={`flex flex-col ${layout[id].row}`}>
-          <div className={`relative h-[300px] w-full shrink-0 md:h-[480px] ${layout[id].image}`}>
+          <Reveal kind="photo" className={`relative overflow-hidden h-[300px] w-full shrink-0 md:h-[480px] ${layout[id].image}`}>
             <Image src={image} alt={t(`${id}.alt`)} fill sizes="(min-width: 1280px) 50vw, 100vw" className="object-cover" />
-          </div>
+          </Reveal>
           <div className="relative min-w-0 flex-1 overflow-hidden">
             {decor[id]}
             <div className={`relative flex h-full max-w-[648px] flex-col justify-center gap-[24px] px-gutter py-[48px] xl:px-[48px] ${layout[id].text}`}>
               <SectionHeading eyebrow={t(`${id}.eyebrow`)} title={t(`${id}.title`)} eyebrowClass="text-[14px] text-surface" titleClass="text-white" />
-              <p className="body-16 font-medium text-primary-10">{t(`${id}.text`)}</p>
+              <Reveal as="p" className="body-16 font-medium text-primary-10">{t(`${id}.text`)}</Reveal>
             </div>
           </div>
         </article>

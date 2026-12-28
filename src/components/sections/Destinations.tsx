@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Decor } from "@/components/ui/Decor";
 import { Arrow } from "@/components/ui/Icons";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { destinationFilters, destinations } from "@/content/home";
@@ -17,7 +18,7 @@ export async function Destinations() {
       <Container className="flex flex-col items-center gap-[48px]">
         <div className="flex w-full flex-col items-start justify-between gap-[24px] md:flex-row md:items-end desktop:w-[1263px]">
           <SectionHeading eyebrow={t("eyebrow")} title={t("title")} className="max-w-[562px]" />
-          <Button href={resolveLink("allDestinations", locale)} variant="primary" arrow="right" className="shrink-0">{t("all")}</Button>
+          <Reveal className="shrink-0" inner="flex"><Button href={resolveLink("allDestinations", locale)} variant="primary" arrow="right">{t("all")}</Button></Reveal>
         </div>
         <DestinationGrid
           filters={[{ id: "all", label: t("filters.all") }, ...destinationFilters.map((id) => ({ id, label: t(`filters.${id}`) }))]}
@@ -33,10 +34,10 @@ export async function Destinations() {
           }))}
           labels={{ more: t("more"), filter: t("filterLabel"), close: t("close"), previous: t("previous"), next: t("next") }}
         />
-        <SmartLink href={resolveLink("allDestinations", locale)} className="label-16 flex items-center gap-[13px] text-ink">
+        <Reveal><SmartLink href={resolveLink("allDestinations", locale)} className="label-16 flex items-center gap-[13px] text-ink">
           <span className="flex h-[48px] w-[56px] items-center justify-center bg-surface"><Arrow direction="down" /></span>
           {t("exploreMore")}
-        </SmartLink>
+        </SmartLink></Reveal>
       </Container>
     </section>
   );

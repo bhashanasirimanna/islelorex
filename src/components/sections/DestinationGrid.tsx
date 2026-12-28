@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { ArrowButtons } from "@/components/ui/ArrowButtons";
 import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
 
 type Item = {
   id: string; image: string; dialogImage: string; filter: string; name: string; text: string; alt: string;
@@ -27,14 +28,14 @@ export function DestinationGrid({ filters, items, labels }: Props) {
 
   return (
     <div className="flex w-full flex-col gap-[48px] desktop:w-[1263px]">
-      <div role="group" aria-label={labels.filter} className="flex flex-wrap items-center gap-[12px] md:gap-[17px]">
+      <Reveal role="group" aria-label={labels.filter} inner="flex flex-wrap items-center gap-[12px] md:gap-[17px]">
         {filters.map(({ id, label }) => (
           <Button key={id} variant={filter === id ? "filterActive" : "filter"} pressed={filter === id} onClick={() => setFilter(id)}>{label}</Button>
         ))}
-      </div>
+      </Reveal>
       <ul className="grid gap-[24px] md:grid-cols-2 xl:grid-cols-3">
         {visible.map((item, index) => (
-          <li key={item.id} className="card-hover relative h-[482px] overflow-hidden">
+          <Reveal as="li" key={item.id} className="h-[482px]" inner="card-hover relative h-full overflow-hidden">
             <Image src={item.image} alt={item.alt} fill sizes="(min-width: 1280px) 405px, (min-width: 768px) 50vw, 100vw" className="object-cover" />
             <div aria-hidden className="absolute inset-x-0 top-[122.22px] bottom-0 bg-linear-to-b from-[#00000000] to-shade to-[84.95%]" />
             <div className="absolute inset-x-[23.66px] bottom-[23.66px] flex max-w-[357.475px] flex-col items-start gap-[15.771px]">
@@ -52,7 +53,7 @@ export function DestinationGrid({ filters, items, labels }: Props) {
                 {labels.more}
               </Button>
             </div>
-          </li>
+          </Reveal>
         ))}
       </ul>
 
