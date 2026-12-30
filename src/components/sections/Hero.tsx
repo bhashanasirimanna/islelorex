@@ -19,7 +19,7 @@ export async function Hero() {
   const [t, locale] = await Promise.all([getTranslations("hero"), getLocale()]);
   return (
     <section className="relative flex min-h-svh flex-col justify-end overflow-hidden pt-[120px] pb-[56px] text-white md:pb-[80px] xl:pb-[113px]">
-      <Image src={heroImage} alt={t("alt")} fill preload fetchPriority="high" sizes="100vw" className="object-cover object-top" />
+      {/* <Image src={heroImage} alt={t("alt")} fill preload fetchPriority="high" sizes="100vw" className="object-cover object-top" /> */}
       {heroVideo && <HeroVideo files={heroVideo} labels={{ play: t("playVideo"), pause: t("pauseVideo") }} />}
       {Preview && <Preview />}
       <div aria-hidden className="absolute inset-x-0 -top-[3px] bottom-0 bg-linear-to-t from-shade to-[#00000000]" />

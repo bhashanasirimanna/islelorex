@@ -73,9 +73,6 @@ export const experiences = [
   { id: "rafting", image: "/images/experience-rafting.jpg" },
 ] as const;
 
-/** The card that is open when the page loads. */
-export const openExperience = "safari";
-
 /**
  * Real guest reviews only. The whole section stays hidden while this is empty.
  * Never add review or rating structured data without real, sourced reviews.

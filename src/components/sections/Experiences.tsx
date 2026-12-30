@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Decor } from "@/components/ui/Decor";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { experiences, openExperience } from "@/content/home";
+import { experiences } from "@/content/home";
 import { ExperienceCarousel } from "./ExperienceCarousel";
 
 export async function Experiences() {
@@ -11,7 +11,6 @@ export async function Experiences() {
     <section id="experiences" className="relative overflow-hidden py-section">
       <Decor src="/decor/leaf-exp.svg" width={265.968} height={331.512} box={[376.334, 410.204]} rotate={-156.43} style={{ right: -10.3, top: -89 }} className="hidden md:flex" />
       <ExperienceCarousel
-        initialOpen={openExperience}
         intro={
           <div className="flex max-w-[680px] flex-col gap-[16px]">
             <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
