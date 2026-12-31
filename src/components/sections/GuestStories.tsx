@@ -7,15 +7,22 @@ import { reviews as realReviews } from "@/content/home";
 import type { Locale } from "@/i18n/routing";
 import { StoryCarousel } from "./StoryCarousel";
 
-/** Real reviews, or labelled samples in `npm run dev` only while there are none. */
+/**
+ * Test versions: `npm run dev`, and the site on Vercel while its main address still ends in vercel.app.
+ * The first build after a real domain is connected counts as the live site.
+ */
+const isTestVersion =
+  process.env.NODE_ENV === "development" || !!process.env.VERCEL_PROJECT_PRODUCTION_URL?.endsWith(".vercel.app");
+
+/** Real reviews, or labelled samples in test versions while there are none. */
 async function getReviews() {
-  if (realReviews.length === 0 && process.env.NODE_ENV === "development") {
+  if (realReviews.length === 0 && isTestVersion) {
     return (await import("@/content/sampleReviews")).sampleReviews;
   }
   return realReviews;
 }
 
-/** Hidden on the live site until real reviews are added to src/content/home.ts. */
+/** Hidden on the real domain until real reviews are added to src/content/home.ts. */
 export async function GuestStories() {
   const reviews = await getReviews();
   if (reviews.length === 0) return null;

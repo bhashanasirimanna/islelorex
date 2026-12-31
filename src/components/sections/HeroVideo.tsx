@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { HeroVideoFiles } from "@/content/home";
 import { heroSound } from "@/lib/heroSound";
+import { connectIosVolume, isIos } from "@/lib/iosVolume";
 import { startSoundFader } from "@/lib/soundFader";
 
 /**
@@ -22,10 +23,19 @@ export function HeroVideo({ files }: { files: HeroVideoFiles }) {
     let onScreen = false;
     let stopped = false;
     let triedSound = !files.hasSound;
+    const ios = isIos();
+    let iosVolume: ReturnType<typeof connectIosVolume> = null;
+    let silent = true;
     // The first start is with sound on, almost silent, for the fader to raise. The browser accepts or refuses it.
     // Not at volume 0: Chrome treats that as muted, accepts it, and pauses the video when the volume rises.
     const playWithSound = () => {
       triedSound = true;
+      // iPhones and iPads never allow sound before a tap
+      if (ios) {
+        heroSound.connect(false);
+        play();
+        return;
+      }
       video.volume = 0.01;
       video.muted = heroSound.turnedOff();
       video.play().then(
@@ -42,6 +52,7 @@ export function HeroVideo({ files }: { files: HeroVideoFiles }) {
     const play = () => {
       if (!onScreen || document.hidden) return;
       if (!triedSound) return playWithSound();
+      if (heroSound.get().on) iosVolume?.resume();
       video.play().catch((error: DOMException) => {
         // The browser refused sound: carry on silently
         if (error.name !== "NotAllowedError" || !heroSound.get().on) return;
@@ -63,6 +74,14 @@ export function HeroVideo({ files }: { files: HeroVideoFiles }) {
     const onVisibility = () => (document.hidden ? video.pause() : play());
     const fader = startSoundFader(video.parentElement ?? video, (level) => {
       const wasMuted = video.muted;
+      silent = level === 0;
+      if (iosVolume) {
+        // Stays unmuted at level 0: iPhones may refuse to unmute again without a tap
+        iosVolume.set(level);
+        if (silent && !heroSound.get().on) video.muted = true;
+        if (silent && !onScreen) video.pause();
+        return;
+      }
       video.volume = level;
       video.muted = level === 0;
       if (wasMuted && !video.muted) play();
@@ -70,6 +89,15 @@ export function HeroVideo({ files }: { files: HeroVideoFiles }) {
     });
     // Browsers want sound switched on during the click itself, so do that silently here; the fader raises it
     const unmuteOnClick = () => {
+      if (ios && heroSound.get().on) {
+        iosVolume ??= connectIosVolume(video);
+        if (iosVolume) {
+          iosVolume.resume();
+          video.muted = false; // still silent: the fader raises it
+          play();
+          return;
+        }
+      }
       if (!fader.audible() || !video.muted) return;
       video.volume = 0;
       video.muted = false;
@@ -81,7 +109,7 @@ export function HeroVideo({ files }: { files: HeroVideoFiles }) {
       observer = new IntersectionObserver(([entry]) => {
         onScreen = entry.isIntersecting;
         if (onScreen) play();
-        else if (video.muted) video.pause(); // otherwise the fader pauses it once it is silent
+        else if (video.muted || silent) video.pause(); // otherwise the fader pauses it once it is silent
       });
       observer.observe(video);
       document.addEventListener("visibilitychange", onVisibility);
@@ -96,6 +124,7 @@ export function HeroVideo({ files }: { files: HeroVideoFiles }) {
       unsubscribe();
       fader.stop();
       heroSound.disconnect();
+      iosVolume?.suspend();
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("load", start);
       observer?.disconnect();

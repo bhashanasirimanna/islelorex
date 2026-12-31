@@ -10,7 +10,6 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 /**
  * Fades the hero sound with the scroll position. `setLevel` receives 0 (silent) to 1 (full).
- * iPhones ignore volume set by a page, so there the sound stops at 0 without a fade.
  */
 export function startSoundFader(hero: Element, setLevel: (level: number) => void) {
   let level = 0;
