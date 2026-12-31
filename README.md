@@ -33,11 +33,9 @@ Guest Stories stays hidden on the real domain until `reviews` in `src/content/ho
 
 ## Hero video
 
-The hero plays the full 11-minute `public/videos/Most-Beautiful-Places-in-Sri-Lanka.mp4`, compressed for the web, then starts again. To show the photo instead, set `heroVideo` to `null` in `src/content/home.ts`. Permission to publish this video is not confirmed yet: see `docs/UNCONFIRMED.md`.
+The hero plays the full 81-second `public/videos/hero.mp4` (`hero-mobile.mp4` on phones), then starts again. The photo `public/images/hero-sigiriya.jpg` shows until the video starts. To show the photo instead, set `heroVideo` to `null` in `src/content/home.ts`. Permission to publish this video is not confirmed yet: see `docs/UNCONFIRMED.md`.
 
-The 645 MB original is only a source file. It is in `.gitignore` because GitHub refuses files over 100 MB. Move it out of `public` before deploying from this folder, or it is uploaded with the site.
-
-To use another video, replace these files in `public/videos`: `hero.mp4` (1920 × 1080), `hero-mobile.mp4` (720 × 1280) and `hero-poster.jpg` (an early frame; set its time as `posterTime` in `src/content/home.ts`). Use H.264 MP4 with "fast start", under 100 MB each for GitHub. If it has no sound, set `hasSound: false`; the header button then stays hidden.
+To use another video, replace these files in `public/videos`: `hero.mp4` (1920 × 1080) and `hero-mobile.mp4` (720 × 1280, cut from the middle). Use H.264 MP4 with "fast start", under 100 MB each for GitHub. If it has no sound, set `hasSound: false`; the header button then stays hidden.
 
 Sound starts by itself where the browser allows it, otherwise at the first click, tap or key press. Turning it off with the header button lasts until the tab is closed. Use only footage and music Islelore owns or has a commercial licence for. Visitors who prefer reduced motion or have data saving on see the photo.
 

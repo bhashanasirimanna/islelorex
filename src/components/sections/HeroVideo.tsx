@@ -144,7 +144,7 @@ export function HeroVideo({ files }: { files: HeroVideoFiles }) {
       preload="none"
       aria-hidden
       tabIndex={-1}
-      onTimeUpdate={(event) => { if (!started && event.currentTarget.currentTime >= files.posterTime) setStarted(true); }}
+      onTimeUpdate={(event) => { if (!started && event.currentTarget.currentTime > 0) setStarted(true); }}
       className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${started ? "opacity-100" : "opacity-0"}`}
     />
   );

@@ -4,18 +4,17 @@
  */
 type Status = "confirmed" | "unconfirmed";
 
-/** Shown when there is no video. */
+/** Shown until the video starts, and instead of it when it cannot play. */
 export const heroImage = "/images/hero-sigiriya.jpg";
 
 /**
- * Hero background video: H.264 MP4 files in public/videos. `poster` is the frame at `posterTime` seconds,
- * shown until the video gets there. The video opens on black, so this avoids a dark blink.
+ * Hero background video: H.264 MP4 files in public/videos.
  * hasSound shows the sound button in the header. Sound starts as soon as the browser allows it.
  */
-export type HeroVideoFiles = { desktop: string; mobile: string; poster: string; posterTime: number; hasSound: boolean };
+export type HeroVideoFiles = { desktop: string; mobile: string; hasSound: boolean };
 /** Set to null to show the photo instead. Permission to publish this video is still open: see docs/UNCONFIRMED.md. */
 export const heroVideo: HeroVideoFiles | null = {
-  desktop: "/videos/hero.mp4", mobile: "/videos/hero-mobile.mp4", poster: "/videos/hero-poster.jpg", posterTime: 1.2, hasSound: true,
+  desktop: "/videos/hero.mp4", mobile: "/videos/hero-mobile.mp4", hasSound: true,
 };
 
 /** To replace the map, swap this file (square image, transparent or white background). */
