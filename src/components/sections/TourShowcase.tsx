@@ -76,7 +76,8 @@ export function TourShowcase({ theme, intro, tours, labels }: Props) {
       <div className={`flex flex-col gap-[38px] xl:justify-between ${row}`}>
         <div className={`flex w-full max-w-[568px] flex-col justify-between gap-[32px] ${theme === "blue" ? "xl:ml-0" : ""} ${introClass}`}>
           {intro}
-          <Reveal><ArrowButtons previous={labels.previous} next={labels.next} onPrevious={() => step(-1)} onNext={() => step(1)} color={arrows} /></Reveal>
+          {/* Phones and tablets list every card below, so the arrows are for desktop only */}
+          <Reveal className="hidden xl:block"><ArrowButtons previous={labels.previous} next={labels.next} onPrevious={() => step(-1)} onNext={() => step(1)} color={arrows} /></Reveal>
         </div>
         <Reveal aria-live="polite" className="xl:shrink-0" inner="h-full">
           <Card key={featured.id} tour={featured} featured theme={theme} labels={labels} />

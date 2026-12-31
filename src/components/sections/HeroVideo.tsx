@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { HeroVideoFiles } from "@/content/home";
 import { heroSound } from "@/lib/heroSound";
-import { connectIosVolume, isIos } from "@/lib/iosVolume";
+import { connectMixer, isIos, needsMixer } from "@/lib/mixerVolume";
 import { startSoundFader } from "@/lib/soundFader";
 
 /**
@@ -23,15 +23,15 @@ export function HeroVideo({ files }: { files: HeroVideoFiles }) {
     let onScreen = false;
     let stopped = false;
     let triedSound = !files.hasSound;
-    const ios = isIos();
-    let iosVolume: ReturnType<typeof connectIosVolume> = null;
+    const useMixer = needsMixer();
+    let mixer: ReturnType<typeof connectMixer> = null;
     let silent = true;
     // The first start is with sound on, almost silent, for the fader to raise. The browser accepts or refuses it.
     // Not at volume 0: Chrome treats that as muted, accepts it, and pauses the video when the volume rises.
     const playWithSound = () => {
       triedSound = true;
       // iPhones and iPads never allow sound before a tap
-      if (ios) {
+      if (isIos()) {
         heroSound.connect(false);
         play();
         return;
@@ -52,7 +52,7 @@ export function HeroVideo({ files }: { files: HeroVideoFiles }) {
     const play = () => {
       if (!onScreen || document.hidden) return;
       if (!triedSound) return playWithSound();
-      if (heroSound.get().on) iosVolume?.resume();
+      if (heroSound.get().on) mixer?.resume();
       video.play().catch((error: DOMException) => {
         // The browser refused sound: carry on silently
         if (error.name !== "NotAllowedError" || !heroSound.get().on) return;
@@ -75,9 +75,9 @@ export function HeroVideo({ files }: { files: HeroVideoFiles }) {
     const fader = startSoundFader(video.parentElement ?? video, (level) => {
       const wasMuted = video.muted;
       silent = level === 0;
-      if (iosVolume) {
-        // Stays unmuted at level 0: iPhones may refuse to unmute again without a tap
-        iosVolume.set(level);
+      if (mixer) {
+        // Stays unmuted at level 0: phones may refuse to unmute again without a tap
+        mixer.set(level);
         if (silent && !heroSound.get().on) video.muted = true;
         if (silent && !onScreen) video.pause();
         return;
@@ -89,10 +89,10 @@ export function HeroVideo({ files }: { files: HeroVideoFiles }) {
     });
     // Browsers want sound switched on during the click itself, so do that silently here; the fader raises it
     const unmuteOnClick = () => {
-      if (ios && heroSound.get().on) {
-        iosVolume ??= connectIosVolume(video);
-        if (iosVolume) {
-          iosVolume.resume();
+      if (useMixer && heroSound.get().on) {
+        mixer ??= connectMixer(video);
+        if (mixer) {
+          mixer.resume();
           video.muted = false; // still silent: the fader raises it
           play();
           return;
@@ -103,6 +103,9 @@ export function HeroVideo({ files }: { files: HeroVideoFiles }) {
       video.muted = false;
       play();
     };
+    // If the phone paused the mixer, the next tap starts it again
+    const onTap = () => { if (heroSound.get().on) mixer?.resume(); };
+    document.addEventListener("pointerup", onTap);
     const start = () => {
       video.src = window.matchMedia("(max-width: 767px)").matches ? files.mobile : files.desktop;
       // Plays only while the hero is on screen and the tab is open
@@ -124,7 +127,8 @@ export function HeroVideo({ files }: { files: HeroVideoFiles }) {
       unsubscribe();
       fader.stop();
       heroSound.disconnect();
-      iosVolume?.suspend();
+      mixer?.suspend();
+      document.removeEventListener("pointerup", onTap);
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("load", start);
       observer?.disconnect();

@@ -17,7 +17,8 @@ export async function Closing() {
             <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
             <Reveal as="p" className="body-16 font-medium text-body">{t("text")}</Reveal>
           </div>
-          <Reveal inner="flex flex-wrap items-center justify-center gap-[12px]">
+          {/* Equal widths on phones (stacked) and tablets (side by side); Figma's own widths on desktop */}
+          <Reveal inner="grid gap-[12px] md:grid-cols-2 xl:flex xl:items-center xl:justify-center">
             <Button href={resolveLink("allPackages", locale)} variant="outlineDark" arrow="right">{common("explorePackages")}</Button>
             <Button href={resolveLink("contact", locale)} variant="primary" arrow="right">{t("cta")}</Button>
           </Reveal>

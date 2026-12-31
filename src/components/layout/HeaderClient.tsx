@@ -148,20 +148,20 @@ export function HeaderClient({ locale, languages, links, tours, labels }: Props)
         </div>
       </div>
 
-      {menuOpen && (
-        <nav
-          id="mobile-menu" aria-label={labels.menu} data-lenis-prevent
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-79.5px)] overflow-y-auto bg-white px-[calc(var(--gutter)-12px)] pt-[12px] pb-[24px] shadow-dropdown xl:hidden"
-        >
-          {[links.home, links.about, links.destination, ...tours, links.contacts].map((link) => (
-            <SmartLink key={link.label} href={link.href} onClick={closeMenu} className={dropdownItem}>{link.label}</SmartLink>
-          ))}
-          <div role="group" aria-label={labels.language} className="my-[12px] flex border-y border-line py-[12px]">{languageLinks()}</div>
-          <div className="px-[12px]">
-            <Button href={links.inquire.href} variant="navCta" className="w-full">{links.inquire.label}</Button>
-          </div>
-        </nav>
-      )}
+      {/* Covers the page while the menu is open: a tap or swipe outside closes the menu and does not press what is underneath. */}
+      {menuOpen && <div aria-hidden data-menu-cover onClick={closeMenu} onPointerCancel={closeMenu} className="fixed inset-0 -z-20 xl:hidden" />}
+      <nav
+        id="mobile-menu" aria-label={labels.menu} data-lenis-prevent data-open={menuOpen}
+        className="menu-drop absolute inset-x-0 top-full max-h-[calc(100dvh-79.5px)] overflow-y-auto bg-[#ffffffd6] backdrop-blur-[14.4px] px-[calc(var(--gutter)-12px)] pt-[12px] pb-[24px] shadow-dropdown xl:hidden"
+      >
+        {[links.home, links.about, links.destination, ...tours, links.contacts].map((link) => (
+          <SmartLink key={link.label} href={link.href} onClick={closeMenu} className={dropdownItem}>{link.label}</SmartLink>
+        ))}
+        <div role="group" aria-label={labels.language} className="my-[12px] flex border-y border-line py-[12px]">{languageLinks()}</div>
+        <div className="px-[12px]">
+          <Button href={links.inquire.href} variant="navCta" className="w-full">{links.inquire.label}</Button>
+        </div>
+      </nav>
     </header>
   );
 }

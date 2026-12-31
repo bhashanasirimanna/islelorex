@@ -29,7 +29,7 @@ The build downloads the fonts from Google, so it needs internet access.
 | Scroll animations | `src/lib/motion.ts` |
 | Map image | `public/images/sri-lanka-map.webp` |
 
-Guest Stories stays hidden on the real domain until `reviews` in `src/content/home.ts` has real entries. Until then, `npm run dev` and the `vercel.app` address show cards marked "Sample review" from `src/content/sampleReviews.ts`. After connecting the real domain in Vercel, redeploy once so the samples disappear. With three or more reviews the cards move by themselves; the speed is at the top of `src/lib/autoScroll.ts`.
+Guest Stories stays hidden on the real domain until `reviews` in `src/content/home.ts` has real entries. Until then, `npm run dev` and the `vercel.app` address show cards marked "Sample review" from `src/content/sampleReviews.ts`. After connecting the real domain in Vercel, redeploy once so the samples disappear. With three or more reviews the cards move by themselves; the speed is at the top of `src/lib/autoScroll.ts`. The experience cards move one at a time; their timing is at the top of `src/lib/cardLoop.ts`.
 
 ## Hero video
 

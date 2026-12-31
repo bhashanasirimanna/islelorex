@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { ArrowButtons } from "@/components/ui/ArrowButtons";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { centreButton } from "@/lib/scrollCards";
 
 type Item = {
   id: string; image: string; dialogImage: string; filter: string; name: string; text: string; alt: string;
@@ -28,9 +29,13 @@ export function DestinationGrid({ filters, items, labels }: Props) {
 
   return (
     <div className="flex w-full flex-col gap-[48px] desktop:w-[1263px]">
-      <Reveal role="group" aria-label={labels.filter} inner="flex flex-wrap items-center gap-[12px] md:gap-[17px]">
+      {/* Phones and tablets: one line that scrolls sideways to the screen edges. The 4px keeps the focus outline visible. */}
+      <Reveal
+        role="group" aria-label={labels.filter} onClick={(event) => centreButton(event.target as Element)}
+        inner="no-scrollbar -mx-gutter -my-[4px] flex items-center gap-[12px] overflow-x-auto px-gutter py-[4px] md:gap-[17px] xl:m-0 xl:flex-wrap xl:overflow-visible xl:p-0"
+      >
         {filters.map(({ id, label }) => (
-          <Button key={id} variant={filter === id ? "filterActive" : "filter"} pressed={filter === id} onClick={() => setFilter(id)}>{label}</Button>
+          <Button key={id} variant={filter === id ? "filterActive" : "filter"} pressed={filter === id} onClick={() => setFilter(id)} className="shrink-0 whitespace-nowrap">{label}</Button>
         ))}
       </Reveal>
       <ul className="grid gap-[24px] md:grid-cols-2 xl:grid-cols-3">
