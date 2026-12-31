@@ -137,6 +137,14 @@
   line-height: 24px;
   letter-spacing: 0.5px;
 }
+/* The header's change between its clear and white look. */
+@utility header-fade {
+  transition: 500ms ease-in-out 100ms;
+  transition-property: opacity, color, background-color, border-color, height, padding;
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
 /* Cards grow slightly under a mouse; not on touch screens or with reduced motion. */
 @utility card-hover {
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {

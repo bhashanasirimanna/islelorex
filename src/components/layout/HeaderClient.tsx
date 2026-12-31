@@ -96,23 +96,23 @@ export function HeaderClient({ locale, languages, links, tours, labels }: Props)
           menuButton.current?.focus();
         }
       }}
-      className={`fixed inset-x-0 top-0 z-50 ${
-        solid
-          ? "h-[79.5px] bg-[#ffffffd6] text-nav backdrop-blur-[14.4px]"
-          : "h-[81.5px] border-b border-line bg-linear-to-b from-[#151515cb] to-[#15151500] text-white"
-      }`}
+      className={`header-fade fixed inset-x-0 top-0 z-50 ${solid ? "h-[79.5px] text-nav" : "h-[81.5px] pb-px text-white"}`}
     >
+      {/* Both backgrounds are always there and fade into each other, because a gradient cannot change colour gradually. */}
+      <div aria-hidden className={`header-fade absolute inset-0 -z-10 border-b border-line bg-linear-to-b from-[#151515cb] to-[#15151500] ${solid ? "opacity-0" : ""}`} />
+      <div aria-hidden className={`header-fade absolute inset-0 -z-10 bg-[#ffffffd6] backdrop-blur-[14.4px] ${solid ? "" : "opacity-0"}`} />
       <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-gutter">
         <SmartLink href={links.home.href} label={labels.logo} className="relative block h-[44px] w-[101.005px] shrink-0">
-          <Image
-            src={solid ? "/brand/header-logo-color.svg" : "/brand/header-logo-white.svg"}
-            alt="" width={101} height={48} loading="eager"
-            className="absolute bottom-0 left-0 h-[47.62px] w-full max-w-none"
-          />
+          {(["white", "color"] as const).map((logo) => (
+            <Image
+              key={logo} src={`/brand/header-logo-${logo}.svg`} alt="" width={101} height={48} loading="eager"
+              className={`header-fade absolute bottom-0 left-0 h-[47.62px] w-full max-w-none ${(logo === "color") === solid ? "" : "opacity-0"}`}
+            />
+          ))}
         </SmartLink>
 
         <nav aria-label={labels.menu} className="hidden items-center gap-[32px] xl:flex">
-          <SmartLink href={links.home.href} current className={`${navItem} border-b-[1.5px] ${solid ? "border-primary-30" : "border-white"}`}>
+          <SmartLink href={links.home.href} current className={`${navItem} header-fade [transition-property:border-color]! border-b-[1.5px] ${solid ? "border-primary-30" : "border-white"}`}>
             {links.home.label}
           </SmartLink>
           <SmartLink href={links.about.href} className={navItem}>{links.about.label}</SmartLink>
@@ -133,7 +133,7 @@ export function HeaderClient({ locale, languages, links, tours, labels }: Props)
               {(close) => languageLinks(close)}
             </Dropdown>
           </div>
-          <Button href={links.inquire.href} variant={solid ? "navCta" : "outlineWhite"} className="whitespace-nowrap">{links.inquire.label}</Button>
+          <Button href={links.inquire.href} variant={solid ? "navCta" : "outlineWhite"} className="header-fade whitespace-nowrap">{links.inquire.label}</Button>
         </div>
 
         <div className="flex items-center xl:hidden">

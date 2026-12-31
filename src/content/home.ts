@@ -4,16 +4,21 @@
  */
 type Status = "confirmed" | "unconfirmed";
 
-/** Shown first, and instead of the video when it is missing or cannot play. */
+/** Shown when there is no video. */
 export const heroImage = "/images/hero-sigiriya.jpg";
 
 /**
- * Hero background video: H.264 MP4 files in public/video that Islelore may use.
- * null = photo only. Example: { desktop: "/video/hero.mp4", mobile: "/video/hero-mobile.mp4", hasSound: true }
+ * Hero background video: H.264 MP4 files in public/videos. `poster` is the frame at `posterTime` seconds,
+ * shown until the video gets there. The video opens on black, so this avoids a dark blink.
  * hasSound shows the sound button in the header. Sound starts as soon as the browser allows it.
  */
-export type HeroVideoFiles = { desktop: string; mobile: string; hasSound: boolean };
-export const heroVideo = null as HeroVideoFiles | null;
+export type HeroVideoFiles = { desktop: string; mobile: string; poster: string; posterTime: number; hasSound: boolean };
+const heroVideoFiles: HeroVideoFiles = {
+  desktop: "/videos/hero.mp4", mobile: "/videos/hero-mobile.mp4", poster: "/videos/hero-poster.jpg", posterTime: 1.2, hasSound: true,
+};
+/** Set to true when Islelore has the right to publish this video. Until then it plays in `npm run dev` only. */
+const heroVideoLicensed = false;
+export const heroVideo = heroVideoLicensed || process.env.NODE_ENV === "development" ? heroVideoFiles : null;
 
 /** To replace the map, swap this file (square image, transparent or white background). */
 export const mapImage = "/images/sri-lanka-map.webp";
@@ -67,10 +72,16 @@ export const roundTours: {
 ];
 
 /** The surf and rafting descriptions are drafts for review. */
+/** Wording, including `category`, is in src/messages. */
 export const experiences = [
-  { id: "surf", image: "/images/experience-surf.jpg" },
   { id: "safari", image: "/images/experience-safari.jpg" },
+  { id: "surf", image: "/images/experience-surf.jpg" },
+  { id: "nature", image: "/images/experience-nature.jpg" },
+  { id: "diving", image: "/images/experience-diving.jpg" },
   { id: "rafting", image: "/images/experience-rafting.jpg" },
+  { id: "tea", image: "/images/experience-tea.jpg" },
+  { id: "whales", image: "/images/experience-whales.jpg" },
+  { id: "viewpoint", image: "/images/experience-viewpoint.jpg" },
 ] as const;
 
 /**

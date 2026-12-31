@@ -10,7 +10,7 @@ const outlined = "border px-[23px] py-[11px]";
 const variants = {
   white: `${filled} bg-white text-ink`,
   primary: `${filled} bg-primary-30 text-white`,
-  navCta: `${filled} bg-nav-cta text-white`,
+  navCta: `${outlined} border-nav-cta bg-nav-cta text-white`,
   outlineWhite: `${outlined} border-white text-white`,
   outlineDark: `${outlined} border-ink text-ink`,
   filter: `${outlined} border-green-20 text-ink`,

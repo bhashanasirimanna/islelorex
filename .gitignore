@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# source of the hero video, too large for GitHub
+/public/videos/Most-Beautiful-Places-in-Sri-Lanka.mp4

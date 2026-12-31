@@ -21,7 +21,7 @@ export function ExperienceCarousel({ intro, items, labels }: Props) {
     <div className="relative flex flex-col gap-[48px]">
       <Container className="flex flex-col justify-between gap-[24px] md:flex-row md:items-end">
         {intro}
-        <Reveal className="shrink-0"><ArrowButtons previous={labels.previous} next={labels.next} onPrevious={() => scrollCards(list.current, -1)} onNext={() => scrollCards(list.current, 1)} /></Reveal>
+        <ArrowButtons previous={labels.previous} next={labels.next} onPrevious={() => scrollCards(list.current, -1)} onNext={() => scrollCards(list.current, 1)} className="shrink-0" />
       </Container>
       {/* The space above and below gives the cards room to move. */}
       <Reveal kind="row" className="flex w-full flex-col">
@@ -40,7 +40,7 @@ export function ExperienceCarousel({ intro, items, labels }: Props) {
               onBlur={() => setOpen((value) => (value === item.id ? null : value))}
               className="group relative h-[580px] w-[min(487.346px,calc(100vw-2*var(--gutter)))] shrink-0 snap-start overflow-hidden"
             >
-              <Image src={item.image} alt={item.alt} fill sizes="(min-width: 768px) 487px, 100vw" className="object-cover" />
+              <Image src={item.image} alt={item.alt} fill sizes="(min-width: 568px) 488px, calc(100vw - 40px)" className="object-cover" />
               <div aria-hidden className="absolute inset-x-0 top-[302px] bottom-0 bg-linear-to-b from-[#00000000] to-shade to-[84.95%]" />
               <div className="absolute inset-x-[28.47px] bottom-[28.41px] flex items-end justify-between gap-[12px]">
                 <h3 className="heading-32 min-w-0 text-white">{item.title}</h3>

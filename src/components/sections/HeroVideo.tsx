@@ -1,6 +1,5 @@
 "use client";
 
-import { IconPlayerPause, IconPlayerPlay } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 import type { HeroVideoFiles } from "@/content/home";
 import { heroSound } from "@/lib/heroSound";
@@ -10,11 +9,9 @@ import { startSoundFader } from "@/lib/soundFader";
  * Looping background, with sound as soon as the browser allows it (see heroSound). The hero photo shows first and stays if the video cannot play.
  * Nothing is downloaded for visitors who prefer reduced motion or have data saving on.
  */
-export function HeroVideo({ files, labels }: { files: HeroVideoFiles; labels: { play: string; pause: string } }) {
+export function HeroVideo({ files }: { files: HeroVideoFiles }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const pausedByVisitor = useRef(false);
   const [started, setStarted] = useState(false);
-  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
@@ -23,8 +20,28 @@ export function HeroVideo({ files, labels }: { files: HeroVideoFiles; labels: { 
 
     let observer: IntersectionObserver | undefined;
     let onScreen = false;
+    let stopped = false;
+    let triedSound = !files.hasSound;
+    // The first start is with sound on, almost silent, for the fader to raise. The browser accepts or refuses it.
+    // Not at volume 0: Chrome treats that as muted, accepts it, and pauses the video when the volume rises.
+    const playWithSound = () => {
+      triedSound = true;
+      video.volume = 0.01;
+      video.muted = heroSound.turnedOff();
+      video.play().then(
+        () => { if (!stopped) heroSound.connect(!video.muted); },
+        (error: DOMException) => {
+          if (stopped) return;
+          video.muted = true;
+          if (error.name === "NotAllowedError") heroSound.connect(false);
+          else triedSound = false; // interrupted, for example by a tab change: try again next time
+          if (error.name !== "NotSupportedError") play();
+        },
+      );
+    };
     const play = () => {
-      if (!onScreen || document.hidden || pausedByVisitor.current) return;
+      if (!onScreen || document.hidden) return;
+      if (!triedSound) return playWithSound();
       video.play().catch((error: DOMException) => {
         // The browser refused sound: carry on silently
         if (error.name !== "NotAllowedError" || !heroSound.get().on) return;
@@ -34,6 +51,15 @@ export function HeroVideo({ files, labels }: { files: HeroVideoFiles; labels: { 
         video.play().catch(() => {});
       });
     };
+    // Safety net: a browser that refuses sound later pauses the video by itself. Carry on silently.
+    const onPause = () => {
+      if (stopped || !onScreen || document.hidden || video.muted || !heroSound.get().on) return;
+      fader.silence();
+      video.muted = true;
+      heroSound.blocked();
+      play();
+    };
+    video.addEventListener("pause", onPause);
     const onVisibility = () => (document.hidden ? video.pause() : play());
     const fader = startSoundFader(video.parentElement ?? video, (level) => {
       const wasMuted = video.muted;
@@ -59,13 +85,14 @@ export function HeroVideo({ files, labels }: { files: HeroVideoFiles; labels: { 
       });
       observer.observe(video);
       document.addEventListener("visibilitychange", onVisibility);
-      if (files.hasSound) heroSound.connect();
     };
     // Wait for the page itself, so the video never delays the hero photo
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
     const unsubscribe = heroSound.subscribe(unmuteOnClick);
     return () => {
+      stopped = true;
+      video.removeEventListener("pause", onPause);
       unsubscribe();
       fader.stop();
       heroSound.disconnect();
@@ -75,39 +102,17 @@ export function HeroVideo({ files, labels }: { files: HeroVideoFiles; labels: { 
     };
   }, [files]);
 
-  const toggle = () => {
-    const video = ref.current;
-    if (!video) return;
-    pausedByVisitor.current = !video.paused;
-    if (video.paused) video.play().catch(() => {});
-    else video.pause();
-  };
-
-  const Icon = playing ? IconPlayerPause : IconPlayerPlay;
   return (
-    <>
-      <video
-        ref={ref}
-        muted
-        loop
-        playsInline
-        preload="none"
-        aria-hidden
-        tabIndex={-1}
-        onPlaying={() => { setStarted(true); setPlaying(true); }}
-        onPause={() => setPlaying(false)}
-        className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${started ? "opacity-100" : "opacity-0"}`}
-      />
-      {started && (
-        <button
-          type="button"
-          onClick={toggle}
-          aria-label={playing ? labels.pause : labels.play}
-          className="absolute right-gutter bottom-[4px] z-10 flex size-[48px] cursor-pointer items-center justify-center border border-white bg-[#00000080] text-white md:bottom-[80px] xl:bottom-[113px]"
-        >
-          <Icon size={24} stroke={1.25} aria-hidden />
-        </button>
-      )}
-    </>
+    <video
+      ref={ref}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-hidden
+      tabIndex={-1}
+      onTimeUpdate={(event) => { if (!started && event.currentTarget.currentTime >= files.posterTime) setStarted(true); }}
+      className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${started ? "opacity-100" : "opacity-0"}`}
+    />
   );
 }

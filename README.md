@@ -31,14 +31,15 @@ The build downloads the fonts from Google, so it needs internet access.
 
 Guest Stories stays hidden on the live site until `reviews` in `src/content/home.ts` has real entries. Until then, `npm run dev` shows cards marked "Sample review" from `src/content/sampleReviews.ts`. With three or more reviews the cards move by themselves; the speed is at the top of `src/lib/autoScroll.ts`.
 
-## Add the hero video
+## Hero video
 
-The live site shows the photo until a video is added. Until then, `npm run dev` streams a borrowed YouTube video as a preview (`src/components/sections/HeroVideoPreview.tsx`). Islelore has no licence for it, so it is left out of the live build.
+The hero plays the full 11-minute `public/videos/Most-Beautiful-Places-in-Sri-Lanka.mp4`, compressed for the web, then starts again. For now it plays in `npm run dev` only, and the live site shows the photo. When Islelore has the right to publish the video, set `heroVideoLicensed` to `true` in `src/content/home.ts`.
 
-1. Put two H.264 MP4 files in `public/video`, for example `hero.mp4` (1920 × 1080) and `hero-mobile.mp4` (720 px wide, ideally upright). 10 to 20 seconds is enough. Aim for under 8 MB and 3 MB.
-2. In `src/content/home.ts`, set `heroVideo` to `{ desktop: "/video/hero.mp4", mobile: "/video/hero-mobile.mp4", hasSound: true }`. Use `hasSound: false` if the files have no sound; the header button then stays hidden.
+The 645 MB original is only a source file. It is in `.gitignore` because GitHub refuses files over 100 MB. Move it out of `public` before deploying from this folder, or it is uploaded with the site.
 
-Sound starts by itself where the browser allows it, otherwise at the first click, tap or key press. Use only footage and music Islelore owns or has a commercial licence for. Visitors who prefer reduced motion or have data saving on see the photo.
+To use another video, replace these files in `public/videos`: `hero.mp4` (1920 × 1080), `hero-mobile.mp4` (720 × 1280) and `hero-poster.jpg` (an early frame; set its time as `posterTime` in `src/content/home.ts`). Use H.264 MP4 with "fast start", under 100 MB each for GitHub. If it has no sound, set `hasSound: false`; the header button then stays hidden.
+
+Sound starts by itself where the browser allows it, otherwise at the first click, tap or key press. Turning it off with the header button lasts until the tab is closed. Use only footage and music Islelore owns or has a commercial licence for. Visitors who prefer reduced motion or have data saving on see the photo.
 
 ## Heading font
 

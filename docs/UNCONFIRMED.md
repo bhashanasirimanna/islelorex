@@ -7,7 +7,7 @@
 - [ ] Real guest reviews, with permission to publish (`src/content/home.ts`)
 - [ ] Presque Elegante commercial web licence. The font file in use says "free for personal use only and is not permitted for commercial purposes". Ask hello@typebae.com, and ask for a version with hyphen, apostrophe and Italian accents
 - [ ] Rights to use every photo and the map
-- [ ] Hero video file with a commercial licence. The suggested YouTube video (5PyX0KZ8KR8) says "Do not copy and re-upload", so it needs the owner's written permission
+- [ ] Right to publish the hero video (`public/videos`). The file looks like a YouTube download: it shows another channel's "Subscribe" banner. It needs the owner's written permission, including the music, or a video Islelore owns. Then set `heroVideoLicensed` to `true` in `src/content/home.ts`
 - [ ] "Popular" labels on the Galle and Adventure & Nature tours: is this true?
 
 ## Text to review
@@ -15,7 +15,7 @@
 - [ ] Destination dialog text for Yala, Kandy, Sigiriya, Ella and Anuradhapura (drafted)
 - [ ] Mirissa dialog text (from Figma, not fact-checked)
 - [ ] Destination filters: Yala = Wildlife; Kandy, Sigiriya, Anuradhapura = Cultural; Ella = Mountain; Mirissa = Eco (weakest match)
-- [ ] Surf and rafting descriptions (drafted; Figma has text for the safari card only)
+- [ ] Italian and Russian text of the 8 experience cards: see `docs/EXPERIENCES-TRANSLATIONS.md`
 - [ ] All Italian and Russian text, by a native speaker. Check first: headings, buttons, page titles, "Tour dell'isola" / "Туры по острову" for Round Tours, and Russian place names
 
 ## Sources for the destination drafts
@@ -30,6 +30,13 @@ Facts were checked from search summaries of these and similar pages. Yala's loca
 
 ## Images
 
+- Four experience photos come from Unsplash (free for commercial use: https://unsplash.com/license). Places are as given on Unsplash, not checked. To swap one, replace the file in `public/images` and update its `alt` text in the three message files.
+  - `experience-nature.jpg`: Thuva Shan, Sinharaja. It shows a waterfall, not a path. https://unsplash.com/photos/qE1CGxnuQLo
+  - `experience-tea.jpg`: Rowan Heuvel, Nuwara Eliya. https://unsplash.com/photos/lzzPbPGaOjY
+  - `experience-whales.jpg`: Egle Sidaraviciute, Sri Lanka. It shows dolphins, not whales. https://unsplash.com/photos/yi3ZcpON5m8
+  - `experience-viewpoint.jpg`: Egle Sidaraviciute, Ella Rock. https://unsplash.com/photos/2AHaocfuHZI
+- The diver photo from Figma looks computer-generated (perfect reef, "Pigeon Island Marine Sanctuary" sign under water) and is only 640 px, so it is slightly soft on sharp screens. The leopard in the safari jeep photo may also have been added. Please check both.
+- The rafting photo shows the brand "NRS" on the raft and may not be Sri Lanka.
 - The Mirissa dialog photo has "ai-generated" in its Figma file name, so it may not show Mirissa.
 - The beach tour photo also looks computer-generated. Please check it.
 - Misspelled names in the map image: Soffna (Jaffna), Kilinochefii (Kilinochchi), Kaipibya (Kalpitiya), Pottalam (Puttalam), Kurunagala (Kurunegala), Colambo (Colombo), Galls (Galle).
