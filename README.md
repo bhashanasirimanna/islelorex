@@ -33,7 +33,7 @@ Guest Stories stays hidden on the live site until `reviews` in `src/content/home
 
 ## Hero video
 
-The hero plays the full 11-minute `public/videos/Most-Beautiful-Places-in-Sri-Lanka.mp4`, compressed for the web, then starts again. For now it plays in `npm run dev` only, and the live site shows the photo. When Islelore has the right to publish the video, set `heroVideoLicensed` to `true` in `src/content/home.ts`.
+The hero plays the full 11-minute `public/videos/Most-Beautiful-Places-in-Sri-Lanka.mp4`, compressed for the web, then starts again. To show the photo instead, set `heroVideo` to `null` in `src/content/home.ts`. Permission to publish this video is not confirmed yet: see `docs/UNCONFIRMED.md`.
 
 The 645 MB original is only a source file. It is in `.gitignore` because GitHub refuses files over 100 MB. Move it out of `public` before deploying from this folder, or it is uploaded with the site.
 

@@ -13,12 +13,10 @@ export const heroImage = "/images/hero-sigiriya.jpg";
  * hasSound shows the sound button in the header. Sound starts as soon as the browser allows it.
  */
 export type HeroVideoFiles = { desktop: string; mobile: string; poster: string; posterTime: number; hasSound: boolean };
-const heroVideoFiles: HeroVideoFiles = {
+/** Set to null to show the photo instead. Permission to publish this video is still open: see docs/UNCONFIRMED.md. */
+export const heroVideo: HeroVideoFiles | null = {
   desktop: "/videos/hero.mp4", mobile: "/videos/hero-mobile.mp4", poster: "/videos/hero-poster.jpg", posterTime: 1.2, hasSound: true,
 };
-/** Set to true when Islelore has the right to publish this video. Until then it plays in `npm run dev` only. */
-const heroVideoLicensed = false;
-export const heroVideo = heroVideoLicensed || process.env.NODE_ENV === "development" ? heroVideoFiles : null;
 
 /** To replace the map, swap this file (square image, transparent or white background). */
 export const mapImage = "/images/sri-lanka-map.webp";

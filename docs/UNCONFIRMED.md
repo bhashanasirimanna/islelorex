@@ -7,7 +7,7 @@
 - [ ] Real guest reviews, with permission to publish (`src/content/home.ts`)
 - [ ] Presque Elegante commercial web licence. The font file in use says "free for personal use only and is not permitted for commercial purposes". Ask hello@typebae.com, and ask for a version with hyphen, apostrophe and Italian accents
 - [ ] Rights to use every photo and the map
-- [ ] Right to publish the hero video (`public/videos`). The file looks like a YouTube download: it shows another channel's "Subscribe" banner. It needs the owner's written permission, including the music, or a video Islelore owns. Then set `heroVideoLicensed` to `true` in `src/content/home.ts`
+- [ ] Right to publish the hero video (`public/videos`). The file looks like a YouTube download: it shows another channel's "Subscribe" banner. It needs the owner's written permission, including the music, or a video Islelore owns. It is already live. To take it down, set `heroVideo` to `null` in `src/content/home.ts` and delete the files in `public/videos`
 - [ ] "Popular" labels on the Galle and Adventure & Nature tours: is this true?
 
 ## Text to review
