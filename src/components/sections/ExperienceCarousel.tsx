@@ -35,6 +35,18 @@ export function ExperienceCarousel({ intro, items, labels }: Props) {
     };
   }, [inBrowser, items.length]);
 
+  // A tap anywhere outside the open card closes it. Scrolling does not: the browser then cancels the pointer, so there is no pointerup.
+  useEffect(() => {
+    if (open === null) return;
+    const onTap = (event: PointerEvent) => {
+      if (event.pointerType === "mouse") return;
+      const card = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-card]") : null;
+      if (card?.dataset.card !== open) setOpen(null); // the open card handles its own taps
+    };
+    document.addEventListener("pointerup", onTap);
+    return () => document.removeEventListener("pointerup", onTap);
+  }, [open]);
+
   return (
     <div ref={area} className="relative flex flex-col gap-[48px]">
       <Container className="flex flex-col justify-between gap-[24px] md:flex-row md:items-end">
@@ -47,6 +59,7 @@ export function ExperienceCarousel({ intro, items, labels }: Props) {
           {sets.map((set) => items.map((item) => (
             <li
               key={`${set}-${item.id}`}
+              data-card={item.id}
               aria-hidden={set !== "main" || undefined}
               onPointerEnter={(event) => { if (event.pointerType === "mouse") setOpen(item.id); }}
               onPointerLeave={(event) => { if (event.pointerType === "mouse") setOpen(null); }}
