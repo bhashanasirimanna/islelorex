@@ -4,7 +4,7 @@
  */
 type Status = "confirmed" | "unconfirmed";
 
-/** Shown until the video starts, and instead of it when it cannot play. */
+/** Shown only when the video is off or cannot play. */
 export const heroImage = "/images/hero-sigiriya.jpg";
 
 /**

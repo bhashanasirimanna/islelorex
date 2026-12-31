@@ -1,25 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { HeroVideoFiles } from "@/content/home";
 import { heroSound } from "@/lib/heroSound";
 import { connectMixer, isIos, needsMixer } from "@/lib/mixerVolume";
 import { startSoundFader } from "@/lib/soundFader";
 
+const savesData = () => Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+const never = () => () => {};
+
 /**
- * Looping background, with sound as soon as the browser allows it (see heroSound). The hero photo shows first and stays if the video cannot play.
- * Nothing is downloaded for visitors who prefer reduced motion or have data saving on.
+ * Looping background, with sound as soon as the browser allows it (see heroSound). It fades in from the dark hero background.
+ * The photo shows only when the video cannot play, or for visitors who prefer reduced motion or have data saving on:
+ * for them the video is not downloaded. While hidden, the photo is not downloaded either.
  */
-export function HeroVideo({ files }: { files: HeroVideoFiles }) {
+export function HeroVideo({ files, photo }: { files: HeroVideoFiles; photo: ReactNode }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const saveData = useSyncExternalStore(never, savesData, () => false);
 
   useEffect(() => {
     const video = ref.current;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (!video || saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!video || savesData() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let observer: IntersectionObserver | undefined;
     let onScreen = false;
     let stopped = false;
     let triedSound = !files.hasSound;
@@ -54,6 +58,8 @@ export function HeroVideo({ files }: { files: HeroVideoFiles }) {
       if (!triedSound) return playWithSound();
       if (heroSound.get().on) mixer?.resume();
       video.play().catch((error: DOMException) => {
+        // Refused even without sound, for example in a phone's low power mode
+        if (error.name === "NotAllowedError" && video.muted) setFailed(true);
         // The browser refused sound: carry on silently
         if (error.name !== "NotAllowedError" || !heroSound.get().on) return;
         fader.silence();
@@ -106,20 +112,15 @@ export function HeroVideo({ files }: { files: HeroVideoFiles }) {
     // If the phone paused the mixer, the next tap starts it again
     const onTap = () => { if (heroSound.get().on) mixer?.resume(); };
     document.addEventListener("pointerup", onTap);
-    const start = () => {
-      video.src = window.matchMedia("(max-width: 767px)").matches ? files.mobile : files.desktop;
-      // Plays only while the hero is on screen and the tab is open
-      observer = new IntersectionObserver(([entry]) => {
-        onScreen = entry.isIntersecting;
-        if (onScreen) play();
-        else if (video.muted || silent) video.pause(); // otherwise the fader pauses it once it is silent
-      });
-      observer.observe(video);
-      document.addEventListener("visibilitychange", onVisibility);
-    };
-    // Wait for the page itself, so the video never delays the hero photo
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+    video.src = window.matchMedia("(max-width: 767px)").matches ? files.mobile : files.desktop;
+    // Plays only while the hero is on screen and the tab is open
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (onScreen) play();
+      else if (video.muted || silent) video.pause(); // otherwise the fader pauses it once it is silent
+    });
+    observer.observe(video);
+    document.addEventListener("visibilitychange", onVisibility);
     const unsubscribe = heroSound.subscribe(unmuteOnClick);
     return () => {
       stopped = true;
@@ -130,22 +131,25 @@ export function HeroVideo({ files }: { files: HeroVideoFiles }) {
       mixer?.suspend();
       document.removeEventListener("pointerup", onTap);
       document.removeEventListener("visibilitychange", onVisibility);
-      window.removeEventListener("load", start);
-      observer?.disconnect();
+      observer.disconnect();
     };
   }, [files]);
 
   return (
-    <video
-      ref={ref}
-      muted
-      loop
-      playsInline
-      preload="none"
-      aria-hidden
-      tabIndex={-1}
-      onTimeUpdate={(event) => { if (!started && event.currentTarget.currentTime > 0) setStarted(true); }}
-      className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${started ? "opacity-100" : "opacity-0"}`}
-    />
+    <>
+      <div className={failed || saveData ? undefined : "hidden motion-reduce:block"}>{photo}</div>
+      <video
+        ref={ref}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-hidden
+        tabIndex={-1}
+        onError={() => setFailed(true)}
+        onTimeUpdate={(event) => { if (!started && event.currentTarget.currentTime > 0) setStarted(true); }}
+        className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${started ? "opacity-100" : "opacity-0"}`}
+      />
+    </>
   );
 }

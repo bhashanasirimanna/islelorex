@@ -33,7 +33,7 @@ Guest Stories stays hidden on the real domain until `reviews` in `src/content/ho
 
 ## Hero video
 
-The hero plays the full 81-second `public/videos/hero.mp4` (`hero-mobile.mp4` on phones), then starts again. The photo `public/images/hero-sigiriya.jpg` shows until the video starts. To show the photo instead, set `heroVideo` to `null` in `src/content/home.ts`. Permission to publish this video is not confirmed yet: see `docs/UNCONFIRMED.md`.
+The hero plays the full 81-second `public/videos/hero.mp4` (`hero-mobile.mp4` on phones), then starts again. It fades in from a dark background. The photo `public/images/hero-sigiriya.jpg` shows only when the video cannot play. To show the photo instead, set `heroVideo` to `null` in `src/content/home.ts`. Permission to publish this video is not confirmed yet: see `docs/UNCONFIRMED.md`.
 
 To use another video, replace these files in `public/videos`: `hero.mp4` (1920 × 1080) and `hero-mobile.mp4` (720 × 1280, cut from the middle). Use H.264 MP4 with "fast start", under 100 MB each for GitHub. If it has no sound, set `hasSound: false`; the header button then stays hidden.
 
